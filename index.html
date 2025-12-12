@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Моя первая Mini App</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            text-align: center;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin: 10px;
+            background: #0088cc;
+            color: white;
+            border: none;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Привет из Mini App! 👋</h1>
+    <p>Ваше имя: <b id="user-name">Загрузка...</b></p>
+
+    <button onclick="alert('Кнопка нажата!')">Простая кнопка</button>
+    <br>
+    <button onclick="sendToBot()">Отправить данные боту</button>
+
+    <script>
+        // Telegram WebApp инициализирован автоматически
+        const tg = window.Telegram.WebApp;
+
+        // Показываем данные пользователя
+        const user = tg.initDataUnsafe.user;
+        if (user) {
+            document.getElementById('user-name').textContent =
+                user.first_name || 'Аноним';
+        }
+
+        // Настройка главной кнопки
+        tg.MainButton.setText("Готово");
+        tg.MainButton.onClick(() => {
+            tg.sendData("Пользователь нажал Готово");
+            tg.close();
+        });
+        tg.MainButton.show();
+
+        // Функция отправки данных
+        function sendToBot() {
+            const data = {
+                action: "button_click",
+                userId: user?.id,
+                timestamp: new Date().toISOString()
+            };
+            tg.sendData(JSON.stringify(data));
+        }
+
+        // Расширяем на весь экран при загрузке
+        tg.expand();
+    </script>
+</body>
+</html>
